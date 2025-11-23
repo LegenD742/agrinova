@@ -3,6 +3,7 @@ import { api } from "./axios";
 import toast from "react-hot-toast";
 
 export const useAuthStore = create((set) => ({
+  setState: (update) => set(update),
   isCheckingAuth: true,
   xyz: 32,
   AuthUser: null,
@@ -12,15 +13,16 @@ export const useAuthStore = create((set) => ({
   isLoginIn: false,
   isUpdating:false,
   buy_product: null,
-  currentChatuser: { username: "Jitendra", _id: "sgdhhs" },
-  Chats: [
-    { sender: '6910474e3e2255e439068de5', text: 'ok', image: null, _id: '6910b0dd7621918180284c80', createdAt: '2025-11-09T15:18:53.592Z' },
-    { sender: '6910474e3e2255e439068de5', text: 'nice ', image: null, _id: '6910b0f27621918180284cab', createdAt: '2025-11-09T15:19:14.968Z' },
-    { sender: '6910474e3e2255e439068de5', text: 'i am happy now ', image: null, _id: '6910b0f87621918180284cb1', createdAt: '2025-11-09T15:19:20.672Z' },
-  ],
-  messageUser: [{ _id: '690f7debafeddef52a13f95c', username: 'jitendra', email: 'pagalu@gmail.com', password: '$2b$10$ktEFiJPx4iNPAnSpDaxqAuUKMRlkre7bS1GjOOhqcuRglBSOJolu.', profile_pic: '' },
-  { _id: '690f7debafeddef52a13f95c', username: 'jitendra', email: 'pagalu@gmail.com', password: '$2b$10$ktEFiJPx4iNPAnSpDaxqAuUKMRlkre7bS1GjOOhqcuRglBSOJolu.', profile_pic: '' },
-  ],
+  // currentChatuser: { username: "Jitendra", _id: "sgdhhs" },
+  // Chats: [
+  //   { sender: '6910474e3e2255e439068de5', text: 'ok', image: null, _id: '6910b0dd7621918180284c80', createdAt: '2025-11-09T15:18:53.592Z' },
+  //   { sender: '6910474e3e2255e439068de5', text: 'nice ', image: null, _id: '6910b0f27621918180284cab', createdAt: '2025-11-09T15:19:14.968Z' },
+  //   { sender: '6910474e3e2255e439068de5', text: 'i am happy now ', image: null, _id: '6910b0f87621918180284cb1', createdAt: '2025-11-09T15:19:20.672Z' },
+  // ],
+  // messageUser: [{ _id: '690f7debafeddef52a13f95c', username: 'jitendra', email: 'pagalu@gmail.com', password: '$2b$10$ktEFiJPx4iNPAnSpDaxqAuUKMRlkre7bS1GjOOhqcuRglBSOJolu.', profile_pic: '' },
+  // { _id: '690f7debafeddef52a13f95c', username: 'jitendra', email: 'pagalu@gmail.com', password: '$2b$10$ktEFiJPx4iNPAnSpDaxqAuUKMRlkre7bS1GjOOhqcuRglBSOJolu.', profile_pic: '' },
+  // ],
+  messageUser: [],
   product_data: null,
   currentChatuser: null,
   Chats: [],
@@ -86,51 +88,59 @@ export const useAuthStore = create((set) => ({
       set({ isloggedout: false });
     }
   },
-  getmsg: async (id) => {
-    try {
-      // const response = await api.get(`/message/getmsg/${id}`);
-      // const user = await api.get(`/user/${id}`)
-      // console.log(user.data._id)
-      // console.log(response.data.messages)
-      // set({ Chats: response.data.messages, currentChatuser: user.data });
-      console.log(id);
-    } catch (error) {
-      console.log(error);
-    }
-  },
+  getmsg: async (otherUserId) => {
+  try {
+    const user = useAuthStore.getState().AuthUser;
+
+    const vendor = user.role === "vendor" ? user._id : otherUserId;
+    const farmer = user.role === "farmer" ? user._id : otherUserId;
+
+    const res = await api.post("/api/message/get", { vendor, farmer });
+
+    set({ Chats: res.data.conversation.message });
+    set({ currentChatuser: { _id: otherUserId } });
+
+  } catch (error) {
+    console.log(error);
+  }
+},
+
 
   getpeople: async () => {
-    try {
-      // const response = await api.get("/message/users");
-      // set({ messageUser: [] });
-    } catch (error) {
-      console.log(error);
-    }
-  },
+  try {
+    const res = await api.get("/api/message/users");
+    set({ messageUser: res.data.users });
+  } catch (error) {
+    console.log(error);
+  }
+},
+
 
   sendmsg: async (data) => {
-    try {
-      // const response = await api.post(`/message/send/${data.id}`, {
-      //   text: data.text,
-      //   image: data.image,
-      // });
-      console.log(data);
-    } catch (error) {
-      console.log(error);
-    }
-  },
-  Allchatdel: async (id) => {
-    try {
-      // const response = await api.post(`/message/delchat/${id}`);
-      const response = true;
-      if (response.ok) {
-        set({ Chats: [] });
-      }
-      console.log(response.data)
-    } catch (error) {
-      console.log(error)
-    }
-  },
+  try {
+    const res = await api.post("/api/message/send", data);
+    return res.data.conversation;   // Homepage uses this
+  } catch (error) {
+    console.log(error);
+  }
+},
+
+  Allchatdel: async (otherUserId) => {
+  try {
+    const user = useAuthStore.getState().AuthUser;
+
+    const vendor = user.role === "vendor" ? user._id : otherUserId;
+    const farmer = user.role === "farmer" ? user._id : otherUserId;
+
+    await api.post("/api/message/delete", { vendor, farmer });
+
+    set({ Chats: [] });
+
+  } catch (error) {
+    console.log(error);
+  }
+},
+
   AddProduct: async (data) => {
     try {
       console.log(data);

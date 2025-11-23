@@ -21,7 +21,7 @@ const FarmerDashboard = () => {
       <div className="bg-white rounded-xl shadow-md p-6 mb-8 flex justify-between items-center">
         <div>
           <div className="text-2xl font-bold text-gray-900 mb-2">
-            Welcome back, {userName}! <span className="inline-block">👋</span>
+            Welcome<span className="inline-block">👋</span>
           </div>
           <div className="text-gray-600 text-md">Here's what's happening with your farm today.</div>
         </div>
@@ -155,6 +155,7 @@ const FarmerDashboard = () => {
     </div>
     <Recent />
   </div>
-)};
+  )
+};
 
 export default FarmerDashboard;

@@ -51,9 +51,9 @@ const DashboardMain =()=>{
       <div className="bg-white rounded-xl shadow-md p-6 mb-8 flex justify-between items-center">
         <div>
           <div className="text-2xl font-bold text-gray-900 mb-2">
-            Welcome back, {userName}! <span className="inline-block">👋</span>
+            Welcome <span className="inline-block">👋</span>
           </div>
-          <div className="text-gray-600 text-lg">You have {activeDeliveries} active deliveries today. Stay safe on the road!</div>
+          <div className="text-gray-600 text-lg">Accept Deliveries to start . Stay safe on the road!</div>
         </div>
         <div>
           <button className="bg-orange-500 text-white font-semibold px-6 py-2 rounded-lg shadow hover:bg-orange-600 transition">

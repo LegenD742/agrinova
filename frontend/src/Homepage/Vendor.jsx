@@ -51,7 +51,7 @@ return (
       <div className="bg-white rounded-xl shadow-md p-6 mb-8 flex justify-between items-center">
         <div>
           <div className="text-2xl font-bold text-gray-900 mb-2">
-            Welcome back, {userName}! <span className="inline-block">👋</span>
+            Welcome <span className="inline-block">👋</span>
           </div>
           <div className="text-gray-600 text-md">Discover fresh products from local farmers today.</div>
         </div>
@@ -147,6 +147,16 @@ return (
             </svg>
             Favorite Sellers
           </button>
+          {/*Messages */}
+  <button
+    onClick={() => navigate("/msg")}
+    className="bg-gray-100 text-gray-800 font-semibold py-4 rounded-lg shadow flex flex-col items-center gap-1 hover:bg-gray-200"
+  >
+    <svg className="w-6 h-6 mb-1" fill="none" stroke="currentColor" strokeWidth="2.1" viewBox="0 0 24 24">
+      <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+    </svg>
+    Messages
+  </button>
           {/* Track Delivery */}
           <button  onClick={()=>{navigate("/track")}}  className="bg-gray-100 text-gray-800 font-semibold py-4 rounded-lg shadow flex flex-col items-center gap-1 hover:bg-gray-200">
             <svg className="w-6 h-6 mb-1" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
